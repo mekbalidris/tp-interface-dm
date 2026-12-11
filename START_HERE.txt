@@ -1,0 +1,56 @@
+DATA MINING STUDIO - QUICK START
+================================
+
+You need Python 3.10 or newer installed:
+https://www.python.org/downloads/
+(On Windows, tick "Add Python to PATH" during installation.)
+
+WINDOWS (easiest)
+-----------------
+1. Double-click:  setup.bat
+   (creates a local .venv and installs the dependencies)
+2. Double-click:  run.bat
+3. Your browser opens the application. If it does not, open:
+   http://localhost:8501
+
+MAC / LINUX
+-----------
+In a terminal, from this folder:
+
+   chmod +x setup.sh run.sh
+   ./setup.sh
+   ./run.sh
+
+Then open http://localhost:8501
+
+MANUAL METHOD (any OS)
+----------------------
+   python -m venv .venv
+   # Windows:
+   .venv\Scripts\activate
+   # Mac/Linux:
+   source .venv/bin/activate
+
+   pip install -r requirements.txt
+   streamlit run app.py
+
+TESTS (optional)
+----------------
+   # with the virtual environment activated:
+   python tests/test_core.py
+
+WHAT TO DO IN THE APP
+---------------------
+1. Datasets -> open a professor dataset or upload a CSV/Excel file.
+2. Data exploration -> inspect the data.
+3. Preprocessing -> optional cleaning/scaling preview.
+4. Classification and/or Clustering -> choose algorithms and run.
+5. Read the Interpretation tab.
+6. Experiments & comparison -> compare runs.
+7. Reports -> generate the PDF report.
+
+The dataset/ folder must stay next to app.py: the app loads the
+professor-provided datasets from it. Do not delete or rename it.
+
+If port 8501 is already in use, run:
+   streamlit run app.py --server.port 8502
